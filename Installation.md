@@ -1,4 +1,4 @@
-## Installation
+There are three options for installation.
 
 #### Option 1 - bioconda
 
