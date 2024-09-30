@@ -3,13 +3,19 @@
 ### Standard run (BAM + VCF)
 
 ```sh
-dbghaplo -b sorted_indexed.bam -v snps.vcf.gz -r reference.fa -o output -t 10
+dbghaplo -b sorted_indexed.bam -v snps.vcf.gz -r reference.fa -o output -t 10 --preset nanopore-r10
 ```
 
 * `-b`: sorted and indexed BAM file
 * `-v`: VCF file with header (you may need to run `bgzip snps.vcf; tabix snps.vcf.gz` if your vcf does not have a header)
 * `-r`: reference file (same reference as your BAM file)
 * `-t`: number of threads
+
+About `--preset`: we offer four presets parameter choices. `old-long-reads, nanopore-r9, nanopore-r10, hi-fi`. We suggest 
+* `old-long-reads` for ~90% identity long reads, 
+* `nanopore-r9` for ~95%, 
+* `nanopore-r10` for ~98% 
+* `hi-fi` for true high fidelity reads (> 99.9% accuracy).
 
 ### Pipeline run
 
