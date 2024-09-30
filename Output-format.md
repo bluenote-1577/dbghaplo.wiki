@@ -2,7 +2,7 @@
 
 In the output folder (specified by the `-o` option, or `dbghaplo_output` by default), the following files will be available. 
 
-```sh
+```
 dbghaplo_output/
   |
   |--- snp_haplotypes.fasta <- multiple sequence alignment of SNPs
