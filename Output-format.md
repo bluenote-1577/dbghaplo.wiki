@@ -89,8 +89,9 @@ Contig:OR483991.1,Range:ALL-ALL Haplotype:0     Haplotype:1     Haplotype:2     
 756     1:1.00  1:1.00  1:1.00  1:0.85  1:0.98  0:1.00
 ```
 
-This is a tab delimited file (a TSV). The first line is a header. The subsequent lines `286     1:0.83  1:1.00  1:0.80  1:1.00  1:1.00  1:1.00
-` are interpreted as:
+This is a tab delimited file (a TSV). The first line is a header. The subsequent lines `286  1:0.83  1:1.00  1:0.80  1:1.00  1:1.00  1:1.00` are interpreted as:
 
 1. `286` - base-level location of the first SNP. 
-2. `1:0.83` - 83% of the reads support the `1` allele -- i.e., the first alternate allele. 
+2. `1:0.83` - For Haplotype:0, 83% of the reads support the `1` allele -- i.e., the first alternate allele. 
+3. `1:1.00` - For Haplotype:1, 100% of the reads support the `1` allele.
+4. And so forth
