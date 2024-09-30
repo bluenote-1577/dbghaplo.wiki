@@ -1,13 +1,13 @@
 There are three options for installation.
 
-#### Option 1 - bioconda
+### Option 1 - bioconda
 
 ```sh
 mamba install -c bioconda dbghaplo
 #conda install -c bioconda dbghaplo
 ```
 
-#### Option 2 - compile from scratch
+### Option 2 - compile from scratch
 
 1. [rust](https://www.rust-lang.org/tools/install) **version >= 1.70.0** and associated tools such as cargo are required and assumed to be in PATH.
 2. [cmake](https://cmake.org/download/) **version > 3.12** is required. It's sufficient to download the binary from the link and do `PATH="/path/to/cmake-3.xx.x-linux-x86_64/bin/:$PATH"` before installation. 
@@ -39,7 +39,7 @@ dbghaplo -h # binary is available in PATH
 
 ```
 
-#### Option 3 - precompiled static binary on **x86-64-linux**
+### Option 3 - precompiled static binary on **x86-64-linux**
 
 The static binary is only for x86-64 linux with SSE instructions currently. 
 
