@@ -45,3 +45,14 @@ This is a valid multiple sequence alignment in fasta format.
 > [!TIP]
 > Use `--allele-output` to output the actual base-level alleles instead of `0` or `1`. This output can be fed into MSA visualizers or tree building software. 
 
+### majority_vote_haplotypes.fasta - base-level consensus sequence for haplotypes
+
+```sh
+>Contig:OR483991.1,Range:ALL-ALL,Haplotype:0,Abundance:5.51839673547632,Depth:8.431375873903942 SimpleConsensus
+....NNNNNNNNNNNNNNNNNNNNNNNNNNNNAAAATTCGGCTAAGGCCANGGGGACGTNNAAAATATCAACTAAAACATT...
+```
+
+This is a fasta file (but not an MSA) representing base-level haplotypes. The bases are obtained by taking the majority base at each position according to the alignment against the reference. 
+
+1. The header line is the same as in `snp_haplotypes.fasta`. 
+2. `N` is output is the coverage at the base is < `--min-cov` OR the fraction of bases supporting the majority base is < `--n-fraction`. 
