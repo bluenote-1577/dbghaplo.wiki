@@ -43,7 +43,9 @@ This is a valid multiple sequence alignment in fasta format.
 2. The `0`, `1`, ... represent reference or alternate alleles within this haplotype. `-` indicates this SNP is not covered by reads within the haplotype. The base position of each SNP is indicated in the `hap_info.txt` file. 
 
 > [!TIP]
-> Use `--allele-output` to output the actual base-level alleles instead of `0` or `1`. This output can be fed into MSA visualizers or tree building software. 
+> Use `--allele-output` to output the actual base-level alleles instead of `0` or `1`. This output can be fed into MSA visualizers. 
+> 
+> You can also use this to build a phylogenetic tree, but you may have to change the ids -- `:` and `,` are not valid for many tree building software. 
 
 ## majority_vote_haplotypes.fasta - base-level consensus sequence for haplotypes
 
