@@ -20,7 +20,7 @@ About `--preset`: we offer four presets parameter choices. `old-long-reads, nano
 ### Pipeline run
 
 ```sh
-run_dbghaplo_pipeline -i reads.fq.gz -r reference.fa -o pipeline_output -t 10 --dbghaplo-options "min-cov=10 allele-output"
+run_dbghaplo_pipeline -i reads.fq.gz -r reference.fa -o pipeline_output -t 10 --dbghaplo-options "min-cov=10 allele-output preset=nanopore-r10"
 ```
 
 This is just a light wrapper around minimap2, LoFreq, and dbghaplo. This comes with the conda install or is available through the `scripts/` folder. 
