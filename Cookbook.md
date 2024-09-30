@@ -1,1 +1,47 @@
-Examples for how to use dbghaplo.
+# Basic procedures for running dbghaplo
+
+### Standard run (BAM + VCF)
+
+```sh
+dbghaplo -b sorted_indexed.bam -v snps.vcf.gz -r reference.fa -o output -t 10
+```
+
+* `-b`: sorted and indexed BAM file
+* `-v`: VCF file with header (you may need to run `bgzip snps.vcf; tabix snps.vcf.gz` if your vcf does not have a header)
+* `-r`: reference file (same reference as your BAM file)
+* `-t`: number of threads
+
+### Pipeline run
+
+```sh
+run_dbghaplo_pipeline -i reads.fq.gz -r reference.fa -o pipeline_output -t 10 --dbghaplo-options "min-cov=10 allele-output"
+```
+
+This is just a light wrapper around minimap2, LoFreq, and dbghaplo. This comes with the conda install or is available through the `scripts/` folder. 
+
+* `-i`: your reads
+* `-r`: reference file to map and call variants
+* `-o`: output folder
+* `-t`: number of threads for each pipeline step (minimap2, lofreq, then dbghaplo)
+* `--dbghaplo-options`: you can set options for `dbghaplo` by writing the long-form option and using `long-form=value` for options with values. 
+
+# Specific use cases
+
+All use cases below will be shown with the `dbghaplo` binary instead of the `run_dbghaplo_pipeline` script, but they can be used by setting the `--dbghaplo-options` in `run_dbghaplo_pipeline` as well. 
+
+### Haplotyping only specific regions
+
+```sh
+dbghaplo ... --bed-file regions.bed
+dbghaplo ... --sequence-to-phase NC_001802.1:1-1000,NC_001592.1:5000-6000
+```
+
+* `--bed-file`: A >= 3 column bed file (only the first 3 matter) with contig id, start position, and end position. Each region will be haplotyped. You can specify multiple regions per contig. 
+* `--sequenced-to-phase`: specify the region/contig to phase in `contig:start-end` format. Multiple regions can be separated by a comma. 
+
+### Output base-level alleles and reads
+```sh
+dbghaplo ... --allele-output --output-reads
+```
+
+* `--allele-output`: 
