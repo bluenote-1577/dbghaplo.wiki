@@ -40,7 +40,7 @@ This is a valid multiple sequence alignment in fasta format.
 * `Abundance:` indicates the normalized depth (grouped by `Contig` and `Range`) times 100.
 * `Depth:` is the approximate depth of coverage; will be underestimated slightly if reads are erroneous
 
-2. The `0`, `1`, ... represent reference or alternate alleles within this haplotype. The base position of each SNP is indicated in the `hap_info.txt` file. 
+2. The `0`, `1`, ... represent reference or alternate alleles within this haplotype. `-` indicates this SNP is not covered by reads within the haplotype. The base position of each SNP is indicated in the `hap_info.txt` file. 
 
 > [!TIP]
 > Use `--allele-output` to output the actual base-level alleles instead of `0` or `1`. This output can be fed into MSA visualizers or tree building software. 
