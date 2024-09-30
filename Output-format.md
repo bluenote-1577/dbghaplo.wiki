@@ -13,7 +13,7 @@ dbghaplo_output/
   |
   |--- hap_info.txt <- more information about haplotypes
   |
-  |--- intermediate/ <- files for debugging
+  |--- intermediate/ <- files for debugging (not important)
   |
   |--- pipeline_files/ <- bam + vcf files (only present if using run_dbghaplo_pipeline)
 ```
@@ -76,3 +76,21 @@ This is a tab-delimited file.
 
 > [!TIP]
 > If you want to haplotag your bam file (i.e., add `HP:i` flags to the BAM) for visualization, use the script `haplotag_bam` included in the conda install (or the `scripts/` folder) 
+
+## hap_info.txt - information about SNPs and haplotypes
+
+```sh
+Contig:OR483991.1,Range:ALL-ALL Haplotype:0     Haplotype:1     Haplotype:2     Haplotype:3     Haplotype:4     Haplotype:5
+286     1:0.83  1:1.00  1:0.80  1:1.00  1:1.00  1:1.00
+322     1:1.00  0:1.00  1:1.00  1:1.00  1:0.93  1:1.00
+476     0:1.00  0:1.00  0:1.00  0:1.00  0:1.00  1:0.89
+491     0:1.00  1:0.52  0:1.00  0:1.00  1:0.96  0:1.00
+726     0:1.00  0:1.00  0:1.00  0:0.95  1:0.91  1:1.00
+756     1:1.00  1:1.00  1:1.00  1:0.85  1:0.98  0:1.00
+```
+
+This is a tab delimited file (a TSV). The first line is a header. The subsequent lines `286     1:0.83  1:1.00  1:0.80  1:1.00  1:1.00  1:1.00
+` are interpreted as:
+
+1. `286` - base-level location of the first SNP. 
+2. `1:0.83` - 83% of the reads support the `1` allele -- i.e., the first alternate allele. 
