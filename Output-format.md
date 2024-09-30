@@ -18,7 +18,7 @@ dbghaplo_output/
   |--- pipeline_files/ <- bam + vcf files (only present if using run_dbghaplo_pipeline)
 ```
 
-### snp_haplotypes.fasta - sequences of SNPs as an multiple sequence alignment
+## snp_haplotypes.fasta - sequences of SNPs as an multiple sequence alignment
 
 ```sh
 >Contig:OR483991.1,Range:ALL-ALL,Haplotype:0,Abundance:5.52,Depth:8.43
@@ -45,7 +45,7 @@ This is a valid multiple sequence alignment in fasta format.
 > [!TIP]
 > Use `--allele-output` to output the actual base-level alleles instead of `0` or `1`. This output can be fed into MSA visualizers or tree building software. 
 
-### majority_vote_haplotypes.fasta - base-level consensus sequence for haplotypes
+## majority_vote_haplotypes.fasta - base-level consensus sequence for haplotypes
 
 ```sh
 >Contig:OR483991.1,Range:ALL-ALL,Haplotype:0,Abundance:5.51839673547632,Depth:8.431375873903942 SimpleConsensus
@@ -56,3 +56,23 @@ This is a fasta file (but not an MSA) representing base-level haplotypes. The ba
 
 1. The header line is the same as in `snp_haplotypes.fasta`. 
 2. `N` is output is the coverage at the base is < `--min-cov` OR the fraction of bases supporting the majority base is < `--n-fraction`. 
+
+## ids.txt - assignments of reads to haplotypes
+```sh
+Contig:OR483991.1       Range:ALL-ALL   Haplotype:0     61440ba2-e383-ee56-9dcb-d15b0797ea01    8f58b524-0a68-aea0-447a-dd5d2d68925d    79c785fe-1e86-29ed-d496-b003898b91d6
+Contig:OR483991.1       Range:ALL-ALL   Haplotype:1     41178954-b99c-02ed-164f-45d7e1b37bfd    34bf4b42-b8ef-2e30-7ae9-14e85e0a5395    9a558a06-f0c8-66c9-8033-8d60ae795ddd
+...
+```
+
+This is a tab-delimited file. 
+
+1. First column indicates contig.
+2. Second column indicates the range.
+3. Third column indicates the haplotype id. 
+4. Fourth column to last column are identifiers of reads assigned to this haplotype. 
+
+> [!WARNING]
+> A read can possibly be assigned to multiple contigs or haplotypes (e.g., supplementary alignments across contigs). 
+
+> [!TIP]
+> If you want to haplotag your bam file (i.e., add `HP:i` flags to the BAM) for visualization, use the script `haplotag_bam` included in the conda install (or the `scripts/` folder) 
