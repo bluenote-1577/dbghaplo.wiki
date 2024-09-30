@@ -95,3 +95,11 @@ This is a tab delimited file (a TSV). The first line is a header. The subsequent
 2. `1:0.83` - For Haplotype:0, 83% of the reads support the `1` allele -- i.e., the first alternate allele. 
 3. `1:1.00` - For Haplotype:1, 100% of the reads support the `1` allele.
 4. And so forth
+
+## pipeline_files/ - folder with BAM + VCF files from `run_dbghaplo_pipeline`
+
+This folder is present if `run_dbghaplo_pipeline` was used. This contains BAM files from using minimap2 for your input reads against the reference (default minimap2 parameters). This also contains the VCF file from using LoFreq (`--B` parameter used). You can rerun dbghaplo on these files:
+
+```sh
+dbghaplo -b output/pipeline_files/mapping.bam -v output/pipeline_files/lofreq.vcf.gz -r reference.fa (use some other options)
+```
