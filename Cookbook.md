@@ -4,12 +4,15 @@
 
 ```sh
 dbghaplo -b sorted_indexed.bam -v snps.vcf.gz -r reference.fa -o output -t 10 --preset nanopore-r10
+haplotag_bam sorted_indexed.bam -i output/ids.txt
 ```
 
 * `-b`: sorted and indexed BAM file
 * `-v`: VCF file with header (you may need to run `bgzip snps.vcf; tabix snps.vcf.gz` if your vcf does not have a header)
 * `-r`: reference file (same reference as your BAM file)
 * `-t`: number of threads
+
+`haplotag_bam` is available in the conda install (or in `scripts/`). This generates a haplotagged bam file with `HP:i` tags for each read, allowing easy visualization in IGV. 
 
 About `--preset`: we offer four presets parameter choices. `old-long-reads, nanopore-r9, nanopore-r10, hi-fi`. We suggest 
 * `old-long-reads` for ~90% identity long reads, 
@@ -46,8 +49,11 @@ dbghaplo ... --sequence-to-phase NC_001802.1:1-1000,NC_001592.1:5000-6000
 * `--sequenced-to-phase`: specify the region/contig to phase in `contig:start-end` format. Multiple regions can be separated by a comma. 
 
 ### Output base-level alleles and reads
+
 ```sh
-dbghaplo ... --allele-output --output-reads
+dbghaplo ... -o output --allele-output --output-reads
+head output/reads.fq
 ```
 
-* `--allele-output`: 
+* `--allele-output`: output base-level alleles instead of `0`,`1` alleles for `snp_haplotypes.fasta`. See [the page on dbghaplo's outputs](https://github.com/bluenote-1577/dbghaplo/wiki/Output-format#majority_vote_haplotypesfasta---base-level-consensus-sequence-for-haplotypes) for more info.
+* `--output-reads`: outputs the reads in fastq format in `output/reads.fq`. These reads are tagged by their haplotype. 
